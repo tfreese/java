@@ -53,20 +53,25 @@ public class ApacheHttpRepositoryClientBuilder extends AbstractRepositoryHttpCli
     private static final Charset DEFAULT_CHARSET = StandardCharsets.UTF_8;
     private static final int DEFAULT_CHUNK_SIZE = 1_048_576;
     private static final Duration DEFAULT_EVICT_IDLE = Duration.ofMinutes(15L);
-    private static final int DEFAULT_MAX_CONN = 20;
+    private static final int DEFAULT_MAX_CONN = 10;
     private static final Duration DEFAULT_TTL = Duration.ofMinutes(10L);
 
     private int bufferSize;
+
     @Nullable
     private UnaryOperator<HttpClientBuilder> builderConfigurer;
+
     @Nullable
     private Charset charset;
     private int chunkSize;
+
     @Nullable
     private Duration evictIdleConnections;
     private int maxConnTotal;
+
     @Nullable
     private AtomicReference<@Nullable Supplier<PoolStats>> poolStatsReference;
+
     @Nullable
     private Duration timeToLive;
 
@@ -212,7 +217,8 @@ public class ApacheHttpRepositoryClientBuilder extends AbstractRepositoryHttpCli
 
         if (getSslContext() != null) {
             tlsSocketStrategy = new DefaultClientTlsStrategy(getSslContext(), Objects.requireNonNullElse(getHostnameVerifier(), HttpsURLConnection.getDefaultHostnameVerifier()));
-        } else {
+        }
+        else {
             tlsSocketStrategy = DefaultClientTlsStrategy.createSystemDefault();
         }
 

@@ -22,6 +22,7 @@ import org.apache.hc.core5.http.HttpResponse;
 import org.apache.hc.core5.http.HttpStatus;
 import org.apache.hc.core5.http.protocol.HttpContext;
 import org.apache.hc.core5.util.TimeValue;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -30,6 +31,7 @@ import org.slf4j.LoggerFactory;
  */
 public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRetryStrategy {
     private static final Logger LOGGER = LoggerFactory.getLogger(ExponentialBackoffRetryStrategy.class);
+
     private static final Set<Class<? extends IOException>> NON_RETRIABLE_EXCEPTIONS = Set.of(
             InterruptedIOException.class,
             UnknownHostException.class,
@@ -37,6 +39,7 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
             ConnectionClosedException.class,
             NoRouteToHostException.class,
             SSLException.class);
+
     private static final Set<Integer> RETRIABLE_CODES = Set.of(
             HttpStatus.SC_TOO_MANY_REQUESTS,
             HttpStatus.SC_SERVICE_UNAVAILABLE,
@@ -54,10 +57,11 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
     }
 
     @Override
-    public TimeValue getRetryInterval(final HttpResponse response, final int execCount, final HttpContext context) {
+    public @Nullable TimeValue getRetryInterval(final HttpResponse response, final int execCount, final HttpContext context) {
         if (context instanceof final HttpClientContext hcc) {
             LOGGER.info("{}: {}", hcc.getRequest(), response);
-        } else {
+        }
+        else {
             LOGGER.info("{}", response);
         }
 

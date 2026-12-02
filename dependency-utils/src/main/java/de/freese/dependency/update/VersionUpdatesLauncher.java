@@ -92,7 +92,7 @@ public final class VersionUpdatesLauncher {
 
         int errorCode = 0;
 
-        try (RepositoryClient repositoryClient = RepositoryClientType.JRE_HTTPCLIENT.create(3, Duration.ofSeconds(3L))) {
+        try (RepositoryClient repositoryClient = RepositoryClientType.APACHE.create(3, Duration.ofSeconds(3L))) {
             final VersionQuery versionQuery = VersionQuery.ofMavenMetaData(repositoryClient);
             // final VersionQuery versionQuery = VersionQuery.ofMavenSearch(repositoryClient);
             final VersionFilter versionFilter = VersionFilter.ofMavenRuleSet(pathParentsMaven.resolve("rule-set.xml"));
