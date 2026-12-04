@@ -2,11 +2,11 @@ package de.freese.sonstiges.templates;
 
 import java.io.BufferedWriter;
 import java.io.OutputStreamWriter;
-import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import freemarker.cache.ClassTemplateLoader;
 import freemarker.template.Configuration;
 import freemarker.template.Template;
 import org.slf4j.Logger;
@@ -25,8 +25,8 @@ public final class FreeMarkerDemo {
 
             final Configuration cfg = new Configuration(Configuration.VERSION_2_3_31);
             // cfg.setTemplateLoader(new FileTemplateLoader(new File(".")));
-            // cfg.setTemplateLoader(new ClassTemplateLoader(FreeMarkerDemo.class, ""));
-            cfg.setDirectoryForTemplateLoading(Paths.get("src", "main", "resources", "templates", "freemarker").toFile());
+            cfg.setTemplateLoader(new ClassTemplateLoader(ClassLoader.getSystemClassLoader(), "templates/freemarker"));
+            // cfg.setDirectoryForTemplateLoading(Paths.get("src", "main", "resources", "templates", "freemarker").toFile());
             cfg.setNumberFormat("0.#######");
             // cfg.setObjectWrapper(ObjectWrapper.BEANS_WRAPPER);
             // cfg.setObjectWrapper(BeansWrapper.getDefaultInstance());
