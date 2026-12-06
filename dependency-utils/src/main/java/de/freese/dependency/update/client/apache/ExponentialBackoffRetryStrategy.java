@@ -46,23 +46,21 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
             HttpStatus.SC_INTERNAL_SERVER_ERROR
     );
 
-    private final long defaultRetryIntervalMillis;
-    private final TimeValue defaultretryAfter;
+    private final TimeValue defaultRetryInterval;
 
     public ExponentialBackoffRetryStrategy(final int maxRetries, final TimeValue defaultRetryInterval) {
         super(maxRetries, defaultRetryInterval, NON_RETRIABLE_EXCEPTIONS, RETRIABLE_CODES);
 
-        this.defaultRetryIntervalMillis = defaultRetryInterval.toMilliseconds();
-        defaultretryAfter = TimeValue.ofMilliseconds(defaultRetryIntervalMillis);
+        this.defaultRetryInterval = defaultRetryInterval;
     }
 
     @Override
     public @Nullable TimeValue getRetryInterval(final HttpResponse response, final int execCount, final HttpContext context) {
         if (context instanceof final HttpClientContext hcc) {
-            LOGGER.info("{}: {}", hcc.getRequest(), response);
+            LOGGER.warn("getRetryInterval: {} - {}", hcc.getRequest(), response);
         }
         else {
-            LOGGER.info("{}", response);
+            LOGGER.warn("getRetryInterval: {}", response);
         }
 
         // If exist use Retry-After Header.
@@ -72,7 +70,7 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
 
         if (retryAfterHeader != null) {
             final String value = retryAfterHeader.getValue();
-            TimeValue retryAfter = defaultretryAfter;
+            TimeValue retryAfter = defaultRetryInterval;
 
             try {
                 retryAfter = TimeValue.ofSeconds(Long.parseLong(value));
@@ -95,9 +93,16 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
 
     @Override
     public TimeValue getRetryInterval(final HttpRequest request, final IOException exception, final int execCount, final HttpContext context) {
-        LOGGER.info("{}: {}", request, exception.getMessage());
+        LOGGER.warn("getRetryInterval: {} - {}", request, exception.getMessage());
 
         return super.getRetryInterval(request, exception, execCount, context);
+    }
+
+    @Override
+    public boolean retryRequest(final HttpRequest request, final IOException exception, final int execCount, final HttpContext context) {
+        LOGGER.warn("retryRequest: {} - {}", request, exception.getMessage());
+
+        return super.retryRequest(request, exception, execCount, context);
     }
 
     // @Override
@@ -113,7 +118,7 @@ public final class ExponentialBackoffRetryStrategy extends DefaultHttpRequestRet
 
     private TimeValue backoff(final int execCount) {
         // 500ms, 1s, 2s, 4s
-        final long delay = defaultRetryIntervalMillis * (1L << Math.min(execCount, 6));
+        final long delay = defaultRetryInterval.toMilliseconds() * (1L << Math.min(execCount, 6));
 
         return TimeValue.ofMilliseconds(delay);
     }
