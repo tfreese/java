@@ -40,6 +40,12 @@ public final class CoordinateResolver implements Supplier<List<Coordinate>> {
         return this;
     }
 
+    public CoordinateResolver fromGradleVersionCatalog(final Path path) {
+        add(CoordinateSupplier.fromGradleVersionCatalog(Objects.requireNonNull(path, "path required")));
+
+        return this;
+    }
+
     public CoordinateResolver fromIvy(final Path path) {
         add(CoordinateSupplier.fromIvy(Objects.requireNonNull(path, "path required")));
 

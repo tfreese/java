@@ -81,6 +81,7 @@ public final class VersionUpdatesLauncher {
                                     .fromGradleProperties(pathParentsGradle.resolve("gradle-plugins-test", "gradle.properties"))
                                     .fromGradleProperties(pathParentsGradle.resolve("gradle-test-1", "gradle.properties"))
                                     .fromGradleProperties(pathParentsGradle.resolve("platformbom-example", "gradle.properties"))
+                                    .fromGradleVersionCatalog(pathParentsGradle.resolve("libs.versions.toml"))
                                     .fromIvy(pathParentsIvy.resolve("multi-module", "project-api", "ivy.xml"))
                                     .fromIvy(pathParentsIvy.resolve("multi-module", "project-impl", "ivy.xml"))
                             ;

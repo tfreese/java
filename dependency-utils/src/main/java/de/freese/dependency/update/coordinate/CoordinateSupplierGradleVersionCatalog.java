@@ -95,34 +95,6 @@ final class CoordinateSupplierGradleVersionCatalog implements CoordinateSupplier
             coordinates.add(new Coordinate(groupId, artifactId, version, Utils.toSource(path)));
         }
 
-        // // Remove all from start until [plugins].
-        // for (final Iterator<String> iterator = lines.iterator(); iterator.hasNext(); ) {
-        //     final String line = iterator.next();
-        //
-        //     iterator.remove();
-        //
-        //     if (line.startsWith("[plugins]")) {
-        //         break;
-        //     }
-        // }
-        //
-        // for (String line : lines) {
-        //     if (line.isBlank()) {
-        //         break;
-        //     }
-        //
-        //     String[] splits = line.split("=");
-        //     final String coordinate = splits[2].split(",")[0].replace("\"", "").strip();
-        //     final String versionKey = splits[3].replace("\"", "").replace("}", "").strip();
-        //
-        //     splits = coordinate.split(":");
-        //     final String groupId = splits[0];
-        //     final String artifactId = splits[1];
-        //     final String version = versions.get(versionKey);
-        //
-        //     coordinates.add(new Coordinate(groupId, artifactId, version, Utils.toSource(path)));
-        // }
-
         return coordinates;
     }
 
