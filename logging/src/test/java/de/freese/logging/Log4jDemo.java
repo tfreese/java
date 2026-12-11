@@ -102,7 +102,7 @@ final class Log4jDemo {
     }
 
     /**
-     * Use DataSource from Spring-Framework.
+     * Use DataSource from Spring Framework.
      */
     //@Bean
     public JdbcAppender jdbcAppender(final DataSource dataSource) {
